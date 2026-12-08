@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ProjectIris (DesktopGL)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopGL/ProjectIris.DesktopGL.csproj",
+            "preLaunchTask": "Build: DesktopGL"
+        }
+    ]
+}

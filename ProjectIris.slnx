@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProjectIris/Content/Content.csproj" />
+  <Project Path="ProjectIris/Platforms/DesktopGL/ProjectIris.DesktopGL.csproj" />
+</Solution>
