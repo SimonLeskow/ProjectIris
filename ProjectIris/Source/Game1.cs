@@ -2,18 +2,34 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
+using ProjectIris.Core;
+using ProjectIris.Entities;
+
 namespace ProjectIris
 {
-    public class Game1 : Microsoft.Xna.Framework.Game
+    public class Game1 : Game
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private Texture2D _pixel = null!;
+        private Player _player = null!;
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
+
+            _graphics.PreferredBackBufferWidth =
+                GameSettings.WindowWidth;
+
+            _graphics.PreferredBackBufferHeight =
+                GameSettings.WindowHeight;
+
             Content.RootDirectory = "Content";
+
             IsMouseVisible = true;
+
+            Window.Title = GameSettings.GameName;
+            Window.AllowUserResizing = false;
         }
 
         protected override void Initialize()
@@ -27,30 +43,52 @@ namespace ProjectIris
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            // TODO: use this.Content to load your game content here
+            _pixel = new Texture2D(GraphicsDevice, 1, 1);
+
+            _pixel.SetData(new[] { Color.White });
+
+            Vector2 playerStartPosition = new Vector2(
+                GameSettings.WindowWidth / 2f,
+                GameSettings.WindowHeight / 2f
+            );
+
+            _player = new Player(
+                _pixel,
+                playerStartPosition
+            );
         }
 
         protected override void Update(GameTime gameTime)
         {
-#if !__IOS__
-            // Exit the game if the Back button (GamePad) or Escape key (Keyboard) is pressed.
-            // (iOS does not allow programmatically closing an app.)
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+            if (Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-#endif
 
-            // TODO: Add your update logic here
+            _player.Update(gameTime);
 
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(new Color(40, 80, 20));
 
-            // TODO: Add your drawing code here
+            _spriteBatch.Begin(
+                samplerState: SamplerState.PointClamp
+            );
+
+            _player.Draw(_spriteBatch);
+
+            _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+
+        protected override void UnloadContent()
+        {
+            _pixel.Dispose();
+            _spriteBatch.Dispose();
+
+            base.UnloadContent();
         }
     }
 }
